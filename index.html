@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>浮空遗迹：晶风远征</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" width="960" height="540" aria-label="浮空遗迹：晶风远征游戏画布"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud-strip">
+          <div class="hearts" id="hearts"></div>
+          <div class="meter">
+            <span>晶片</span>
+            <strong id="shards">0/0</strong>
+          </div>
+          <div class="meter">
+            <span>星核</span>
+            <strong id="cores">0/0</strong>
+          </div>
+          <div class="meter timer">
+            <span>远征</span>
+            <strong id="timer">00:00</strong>
+          </div>
+        </div>
+        <div class="quest-chip" id="questChip">寻找第一枚星核</div>
+      </section>
+
+      <aside class="ability-stack" id="abilityStack"></aside>
+
+      <section class="toast" id="toast" hidden></section>
+
+      <section class="panel start-panel" id="startPanel">
+        <div class="panel-inner">
+          <p class="kicker">Sky Ruins Expedition</p>
+          <h1>浮空遗迹：晶风远征</h1>
+          <p>
+            在云海上的碎岛、瀑布和古代拱门之间远征，回收散落的星核，
+            唤醒晶风之心。
+          </p>
+          <div class="menu-row">
+            <button id="startBtn" class="primary">开始远征</button>
+            <button id="continueBtn">继续存档</button>
+            <button id="resetBtn">重置</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel journal-panel" id="journalPanel" hidden>
+        <div class="panel-inner compact">
+          <div class="panel-title-row">
+            <h2>远征日志</h2>
+            <button id="closeJournalBtn" aria-label="关闭">×</button>
+          </div>
+          <div class="journal-grid">
+            <article>
+              <h3>当前目标</h3>
+              <p id="journalObjective">寻找第一枚星核。</p>
+            </article>
+            <article>
+              <h3>能力</h3>
+              <p id="journalAbilities">尚未获得古代能力。</p>
+            </article>
+            <article>
+              <h3>路线</h3>
+              <p id="journalRoute">晨曦拱门 → 雾花庭园 → 瀑布阶梯 → 晶矿回廊 → 风眠遗迹 → 金羽高台 → 晶风圣所</p>
+            </article>
+          </div>
+          <div class="map-line" id="mapLine"></div>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-hidden="true">
+        <div class="pad">
+          <button data-touch="left">‹</button>
+          <button data-touch="right">›</button>
+        </div>
+        <div class="actions">
+          <button data-touch="jump">⌃</button>
+          <button data-touch="attack">✦</button>
+          <button data-touch="dash">»</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="src/main.js" defer></script>
+  </body>
+</html>
